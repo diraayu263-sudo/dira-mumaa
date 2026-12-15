@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KaryaSMK Store</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: #f5f7fb;
+        color: #222;
+      }
+
+      /* NAVBAR */
+      header {
+        background: #14213d;
+        color: white;
+        padding: 20px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #fca311;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: bold;
+      }
+
+      nav a:hover {
+        color: #fca311;
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(120deg, #14213d, #315581);
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+      }
+
+      .hero p {
+        font-size: 17px;
+        margin-bottom: 25px;
+      }
+
+      .hero button {
+        background: #fca311;
+        color: #14213d;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* PRODUK */
+      .container {
+        padding: 60px 7%;
+      }
+
+      .judul {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .judul h2 {
+        font-size: 30px;
+        color: #14213d;
+        margin-bottom: 10px;
+      }
+
+      .produk-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .produk {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px #00000012;
+        transition: 0.3s;
+      }
+
+      .produk:hover {
+        transform: translateY(-7px);
+      }
+
+      .produk img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+      }
+
+      .produk-info {
+        padding: 20px;
+      }
+
+      .jurusan {
+        display: inline-block;
+        background: #fff0d5;
+        color: #b56a00;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .produk h3 {
+        margin: 15px 0 10px;
+      }
+
+      .produk p {
+        color: #666;
+        line-height: 1.5;
+      }
+
+      .harga {
+        color: #e76f00 !important;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 15px 0;
+      }
+
+      .produk button {
+        width: 100%;
+        padding: 13px;
+        background: #14213d;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .produk button:hover {
+        background: #fca311;
+        color: #14213d;
+      }
+
+      /* KERANJANG */
+      .cart {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin-top: 50px;
+        box-shadow: 0 4px 15px #00000012;
+      }
+
+      .cart h2 {
+        margin-bottom: 20px;
+        color: #14213d;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        flex-wrap: wrap;
+      }
+
+      .cart-item button {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 25px;
+      }
+
+      .checkout {
+        margin-top: 20px;
+        padding: 14px 25px;
+        background: #25d366;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* TENTANG */
+      .tentang {
+        background: white;
+        text-align: center;
+        padding: 55px 10%;
+      }
+
+      .tentang h2 {
+        color: #14213d;
+        margin-bottom: 15px;
+      }
+
+      .tentang p {
+        line-height: 1.8;
+        color: #666;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #14213d;
+        color: white;
+        text-align: center;
+        padding: 30px;
+      }
+
+      footer p {
+        margin-top: 10px;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          justify-content: center;
+        }
+
+        nav a {
+          margin: 0 7px;
+          font-size: 13px;
+        }
+
+        .hero h1 {
+          font-size: 29px;
+        }
+
+        .cart {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <div class="logo">KaryaSMK Store</div>
+
+      <nav>
+        <a href="#home">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#keranjang">Keranjang (<span id="jumlah">0</span>)</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <h1>Selamat Datang di KaryaSMK Store</h1>
+
+      <p>Belanja produk kreatif dan inovatif hasil karya siswa SMK.</p>
+
+      <button onclick="document.getElementById('produk').scrollIntoView({ behavior: 'smooth' })">Belanja Sekarang</button>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="container" id="produk">
+      <div class="judul">
+        <h2>Produk Unggulan Kami</h2>
+        <p>Temukan berbagai produk hasil kreativitas siswa SMK</p>
+      </div>
+
+      <div class="produk-list" id="produkList"></div>
+
+      <!-- KERANJANG -->
+      <div class="cart" id="keranjang">
+        <h2>Keranjang Belanja</h2>
+
+        <div id="cartList">
+          <p>Keranjang masih kosong.</p>
+        </div>
+
+        <div class="total">Total: Rp <span id="total">0</span></div>
+
+        <button class="checkout" onclick="checkout()">Checkout via WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="tentang" id="tentang">
+      <h2>Tentang KaryaSMK Store</h2>
+
+      <p>
+        KaryaSMK Store merupakan toko online yang menyediakan produk kreatif dan inovatif hasil karya siswa SMK. Kami menghadirkan produk berkualitas dari berbagai bidang keahlian, seperti mesin pencacah rumput, kaos sablon, dan hiasan
+        dinding dari besi. Dengan berbelanja di KaryaSMK Store, Anda turut mendukung kreativitas dan keterampilan siswa SMK.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <h3>KaryaSMK Store</h3>
+      <p>Mendukung kreativitas dan produk karya siswa SMK.</p>
+      <p>&copy; 2026 KaryaSMK Store. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      // DATA PRODUK
+      const produk = [
+        {
+          id: 1,
+          nama: "Mesin Pencacah Rumput",
+          jurusan: "TITL",
+          deskripsi: "Mesin pencacah rumput untuk membantu proses pengolahan pakan ternak.",
+          harga: 2500000,
+          gambar: "https://placehold.co/500x350?text=Mesin+Pencacah+Rumput",
+        },
+
+        {
+          id: 2,
+          nama: "Kaos Sablon",
+          jurusan: "DKV",
+          deskripsi: "Kaos sablon dengan desain kreatif, menarik, dan berkualitas.",
+          harga: 75000,
+          gambar: "https://placehold.co/500x350?text=Kaos+Sablon",
+        },
+
+        {
+          id: 3,
+          nama: "Hiasan Dinding dari Besi",
+          jurusan: "TKR",
+          deskripsi: "Hiasan dinding berbahan besi dengan desain unik dan menarik.",
+          harga: 150000,
+          gambar: "https://placehold.co/500x350?text=Hiasan+Dinding+Besi",
+        },
+      ];
+
+      // KERANJANG
+      let keranjang = [];
+
+      // FORMAT RUPIAH
+      function formatRupiah(angka) {
+        return angka.toLocaleString("id-ID");
+      }
+
+      // TAMPIL PRODUK
+      function tampilProduk() {
+        const list = document.getElementById("produkList");
+
+        list.innerHTML = produk
+          .map(
+            (p) => `
+
+        <div class="produk">
+
+            <img src="${p.gambar}" alt="${p.nama}">
+
+            <div class="produk-info">
+
+                <span class="jurusan">
+                    Jurusan ${p.jurusan}
+                </span>
+
+                <h3>${p.nama}</h3>
+
+                <p>${p.deskripsi}</p>
+
+                <p class="harga">
+                    Rp ${formatRupiah(p.harga)}
+                </p>
+
+                <button onclick="tambahKeranjang(${p.id})">
+                    + Tambah ke Keranjang
+                </button>
+
+            </div>
+
+        </div>
+
+    `,
+          )
+          .join("");
+      }
+
+      // TAMBAH KERANJANG
+      function tambahKeranjang(id) {
+        const item = keranjang.find((p) => p.id === id);
+
+        if (item) {
+          item.jumlah++;
+        } else {
+          const p = produk.find((p) => p.id === id);
+
+          keranjang.push({ ...p, jumlah: 1 });
+        }
+
+        tampilKeranjang();
+      }
+
+      // HAPUS KERANJANG
+      function hapusKeranjang(id) {
+        keranjang = keranjang.filter((p) => p.id !== id);
+
+        tampilKeranjang();
+      }
+
+      // TAMPIL KERANJANG
+      function tampilKeranjang() {
+        const list = document.getElementById("cartList");
+
+        let total = 0;
+        let jumlah = 0;
+
+        if (keranjang.length === 0) {
+          list.innerHTML = "<p>Keranjang masih kosong.</p>";
+        } else {
+          list.innerHTML = keranjang
+            .map((p) => {
+              total += p.harga * p.jumlah;
+              jumlah += p.jumlah;
+
+              return `
+
+                <div class="cart-item">
+
+                    <span>
+                        ${p.nama} x ${p.jumlah}
+                    </span>
+
+                    <span>
+                        Rp ${formatRupiah(p.harga * p.jumlah)}
+                    </span>
+
+                    <button onclick="hapusKeranjang(${p.id})">
+                        Hapus
+                    </button>
+
+                </div>
+
+            `;
+            })
+            .join("");
+        }
+
+        document.getElementById("total").textContent = formatRupiah(total);
+
+        document.getElementById("jumlah").textContent = jumlah;
+      }
+
+      // CHECKOUT WHATSAPP
+      function checkout() {
+        if (keranjang.length === 0) {
+          alert("Keranjang masih kosong!");
+
+          return;
+        }
+
+        let pesan = "Halo KaryaSMK Store, saya ingin memesan:\n\n";
+
+        keranjang.forEach((p) => {
+          pesan += `${p.nama} x ${p.jumlah}\n`;
+          pesan += `Harga: Rp ${formatRupiah(p.harga * p.jumlah)}\n\n`;
+        });
+
+        const total = keranjang.reduce((sum, p) => sum + p.harga * p.jumlah, 0);
+
+        pesan += `Total Pesanan: Rp ${formatRupiah(total)}`;
+
+        // GANTI NOMOR DI BAWAH DENGAN NOMOR ADMIN
+        const nomorAdmin = "6281234567890";
+
+        const url = "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan);
+
+        window.open(url, "_blank");
+      }
+
+      // JALANKAN WEBSITE
+      tampilProduk();
+      tampilKeranjang();
+    </script>
+  </body>
+</html>
